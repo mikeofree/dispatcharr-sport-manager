@@ -1,0 +1,1 @@
+# dispatcharr-sport-manager
