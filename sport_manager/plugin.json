@@ -1,0 +1,244 @@
+{
+  "name": "Sport Manager",
+  "version": "0.14.7",
+  "description": "Compares auto-synced sports channels against ESPN's live schedule and turns channels on for game day / off once the game is over or unmatched. Can run on a schedule.",
+  "author": "Custom",
+  "help_url": "",
+  "fields": [
+    {
+      "id": "hdr_setup",
+      "label": "Setup",
+      "type": "info",
+      "description": "Enter the exact Dispatcharr channel group name for each league. Leave blank to skip. Advanced box below covers: laliga, ncaa-baseball, ncaamb, ncaawb, ufc, wnba"
+    },
+    {
+      "id": "group_nfl",
+      "label": "NFL Channel Group Name",
+      "type": "string",
+      "default": "USA | NFL"
+    },
+    {
+      "id": "group_mlb",
+      "label": "MLB Channel Group Name",
+      "type": "string",
+      "default": "USA | MLB"
+    },
+    {
+      "id": "group_ncaaf",
+      "label": "NCAAF Channel Group Name",
+      "type": "string",
+      "default": "USA | NCAAF"
+    },
+    {
+      "id": "group_nba",
+      "label": "NBA Channel Group Name",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "group_nhl",
+      "label": "NHL Channel Group Name",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "group_mls",
+      "label": "MLS Channel Group Name",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "group_epl",
+      "label": "EPL (Premier League) Channel Group Name",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "group_league_map_advanced",
+      "label": "Additional Group -> League Mappings (advanced)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "div_profile",
+      "label": "────────────────────────────────────────────────",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "hdr_profile",
+      "label": "Channel Profile (REQUIRED for visibility toggling)",
+      "type": "info",
+      "description": "This plugin toggles the blue enable/disable switch on the profile you name below -- exactly like clicking it by hand. It writes ONLY to that profile's per-channel switch and nothing else. Enter the exact profile name (e.g. 'XCODES SPORTS'). Run 'Debug: Inspect Channel Profile Fields' to see your available profile names."
+    },
+    {
+      "id": "profile_name",
+      "label": "Profile Name",
+      "type": "string",
+      "default": "",
+      "help_text": "Exact name of the Channel Profile whose blue toggle should be flipped. If blank or not found, Apply will refuse to change anything (safe by default)."
+    },
+    {
+      "id": "div_1",
+      "label": "────────────────────────────────────────────────",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "viewer_timezone",
+      "label": "Your Timezone (IANA name)",
+      "type": "string",
+      "default": "America/Los_Angeles"
+    },
+    {
+      "id": "div_2",
+      "label": "────────────────────────────────────────────────",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "hdr_matching",
+      "label": "Matching & Confidence",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "lookback_days",
+      "label": "Days to look back",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "id": "lookahead_days",
+      "label": "Days to look ahead",
+      "type": "number",
+      "default": 3
+    },
+    {
+      "id": "match_threshold",
+      "label": "Match confidence threshold (0-100)",
+      "type": "number",
+      "default": 60
+    },
+    {
+      "id": "div_3",
+      "label": "────────────────────────────────────────────────",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "hdr_behavior",
+      "label": "Behavior",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "also_require_not_final",
+      "label": "Turn OFF Channel once ESPN marks game score as final.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "final_grace_minutes",
+      "label": "Grace period after Final (minutes)",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "disable_unmatched",
+      "label": "Turn off channels with no game match at all",
+      "type": "boolean",
+      "default": false,
+      "help_text": "Only affects channels whose title DID look like 'Team A vs Team B' but couldn't be matched to a current ESPN game (i.e. stale). Channels with no parseable matchup at all (linear feeds like 'NFL Network' or 'Red Zone') are never touched by this setting."
+    },
+    {
+      "id": "div_4",
+      "label": "────────────────────────────────────────────────",
+      "type": "info",
+      "description": ""
+    },
+    {
+      "id": "hdr_schedule",
+      "label": "Automatic Scheduling",
+      "type": "info",
+      "description": "Set the run times below, then go to the Actions tab: click 'Native Scheduler: Test Startup' first to confirm it can start in your environment, then 'Native Scheduler: Enable'. It runs as a real separate OS process, so its status is accurate no matter which worker answers your request, and it survives individual worker restarts. The one thing it does NOT survive is the whole container restarting -- if that happens, just re-enable it. If you need scheduling that survives a full container restart too, the alternative is an OS-level cron job (outside Dispatcharr entirely) calling POST /api/plugins/plugins/<plugin_key>/run/ with {\\\"action\\\": \\\"apply\\\"}."
+    },
+    {
+      "id": "schedule_times",
+      "label": "Run times",
+      "type": "string",
+      "default": "",
+      "help_text": "Clock times like 06:00,13:00,18:00 -- OR an interval like 'every 1h' or '30m'. Used by the Native Scheduler actions on the Actions tab."
+    }
+  ],
+  "actions": [
+    {
+      "id": "debug_fields",
+      "label": "Debug: Inspect Channel Model Fields",
+      "button_label": "Inspect Fields",
+      "button_variant": "subtle",
+      "button_color": "gray"
+    },
+    {
+      "id": "debug_profile_fields",
+      "label": "Debug: Inspect Channel Profile Fields",
+      "button_label": "Inspect Profile Fields",
+      "button_variant": "subtle",
+      "button_color": "gray"
+    },
+    {
+      "id": "preview",
+      "label": "Preview (Dry Run)",
+      "button_label": "Preview",
+      "button_variant": "outline",
+      "button_color": "blue"
+    },
+    {
+      "id": "show_last_result",
+      "label": "Show Last Result",
+      "button_label": "Show Last Result",
+      "button_variant": "outline",
+      "button_color": "cyan"
+    },
+    {
+      "id": "native_scheduler_test",
+      "label": "Native Scheduler: Test Startup (run this FIRST)",
+      "button_label": "Test Startup",
+      "button_variant": "outline",
+      "button_color": "teal"
+    },
+    {
+      "id": "native_scheduler_enable",
+      "label": "Native Scheduler: Enable (real OS process, survives worker restarts)",
+      "button_label": "Enable Native Scheduler",
+      "button_variant": "filled",
+      "button_color": "green"
+    },
+    {
+      "id": "native_scheduler_disable",
+      "label": "Native Scheduler: Disable (kills the process)",
+      "button_label": "Disable / Kill Native Scheduler",
+      "button_variant": "outline",
+      "button_color": "red"
+    },
+    {
+      "id": "native_scheduler_status",
+      "label": "Native Scheduler: Status (true, worker-independent check)",
+      "button_label": "Check Native Status",
+      "button_variant": "subtle",
+      "button_color": "gray"
+    },
+    {
+      "id": "apply",
+      "label": "Apply Now",
+      "button_label": "Apply Now",
+      "button_variant": "filled",
+      "button_color": "green",
+      "confirm": {
+        "required": true,
+        "title": "Apply channel changes?",
+        "message": "This will enable or disable channels in your configured groups."
+      }
+    }
+  ]
+}
