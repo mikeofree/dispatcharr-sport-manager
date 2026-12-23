@@ -4,6 +4,9 @@ Dispatcharr plugin that turns sports channels on for game day and off when the g
 
 Not affiliated with Dispatcharr or ESPN.
 
+<img width="1104" height="904" alt="image" src="https://github.com/user-attachments/assets/f957a08e-d182-4cb0-8a6e-5ebe8154a4a2" />
+
+
 ## Features
 
 - Toggles only the channel switch in the profile you choose
@@ -33,6 +36,17 @@ The scheduler stops when the container restarts. Run this on the Docker host to 
 ```bash
 sudo ./sport_manager_post_start.sh
 ```
+
+Recommended cron entries (`sudo crontab -e`):
+
+```cron
+# Start the scheduler after a host reboot
+@reboot   /bin/bash /path/to/sport_manager_post_start.sh >/dev/null 2>&1
+# Weekly refresh, Saturday at 5:00 AM
+0 5 * * 6 /bin/bash /path/to/sport_manager_post_start.sh >/dev/null 2>&1
+```
+
+Cron does not detect a container restart on its own, so run the script by hand after one. Do the same after updating the plugin or changing run times. Output is logged to `/var/log/sport_manager_post_start.log`.
 
 ## Folder layout
 
